@@ -1,0 +1,16 @@
+services:
+  currency-service:
+    build: ./currency-service
+
+  history-service:
+    build: ./history-service
+
+  nginx:
+    image: nginx:latest
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - currency-service
+      - history-service
